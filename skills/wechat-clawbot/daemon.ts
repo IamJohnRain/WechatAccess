@@ -112,7 +112,13 @@ async function runSetup(): Promise<void> {
     console.log('等待扫码绑定...');
 
     try {
-      await waitForQrScan(qrcodeId);
+      const accountResult = await waitForQrScan(qrcodeId);
+      saveAccountData({
+        accountId: accountResult.accountId,
+        botToken: accountResult.botToken,
+        baseUrl: accountResult.baseUrl,
+        userId: accountResult.userId,
+      });
       console.log('✅ 绑定成功!');
       break;
     } catch (err: any) {

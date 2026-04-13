@@ -18,20 +18,21 @@ export function extractFirstImageUrl(items: MessageItem[]): ImageItem | undefine
 }
 
 export async function downloadImage(imageItem: ImageItem): Promise<string | undefined> {
-  if (!imageItem.url) {
-    logger.warn('No image URL available');
-    return undefined;
-  }
-  try {
-    const res = await fetch(imageItem.url);
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
+  // Try direct URL first if available
+  if (imageItem.url) {
+    try {
+      const res = await fetch(imageItem.url);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const buffer = await res.arrayBuffer();
+      const base64 = Buffer.from(buffer).toString('base64');
+      return `data:image/jpeg;base64,${base64}`;
+    } catch (err) {
+      logger.warn('Failed to download image from URL', { error: String(err) });
     }
-    const buffer = await res.arrayBuffer();
-    const base64 = Buffer.from(buffer).toString('base64');
-    return `data:image/jpeg;base64,${base64}`;
-  } catch (err) {
-    logger.warn('Failed to download image', { error: String(err) });
-    return undefined;
   }
+
+  logger.warn('Image download not fully implemented (needs CDN decryption)');
+  return undefined;
 }

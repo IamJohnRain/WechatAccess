@@ -1,7 +1,7 @@
 import { saveAccount, loadAccount } from '../storage/state.js';
 import type { WeixinAccount } from '../api/types.js';
 import { logger } from '../util/logger.js';
-import { DATA_DIR } from '../constants.js';
+import { DATA_DIR, DEFAULT_BASE_URL } from '../constants.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
