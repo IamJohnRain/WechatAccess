@@ -1,0 +1,20 @@
+{
+  "name": "wechat-clawbot",
+  "version": "1.0.0",
+  "description": "WeChat ClawBot Integration for Claude Code - 基于微信 ClawBot 插件协议，将 Claude Code 直接接入微信",
+  "main": "skills/wechat-clawbot/index.js",
+  "scripts": {
+    "build": "cd skills/wechat-clawbot && npm install && npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "wechat",
+    "claude",
+    "clawbot",
+    "bot",
+    "chatbot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module"
+}

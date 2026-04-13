@@ -1,0 +1,8 @@
+
+node_modules/
+dist/
+.wechat-storage/
+.DS_Store
+*.log
+.claude/
+
